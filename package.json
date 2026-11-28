@@ -1,0 +1,35 @@
+{
+  "name": "sukoon-the-cafe",
+  "private": true,
+  "type": "module",
+  "engines": {"node": ">=22.18.0"},
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "api": "node --env-file-if-exists=.env --watch server/index.ts",
+    "seed": "node --env-file-if-exists=.env server/seed.ts",
+    "check": "tsc --noEmit",
+    "build": "npm run check && vite build",
+    "start": "node --env-file-if-exists=.env server/index.ts"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "gsap": "^3.13.0",
+    "mongoose": "^9.0.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "react-router-dom": "^7.6.0",
+    "three": "^0.179.1",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@types/three": "^0.179.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "typescript": "^5.8.0",
+    "vite": "^7.0.0"
+  }
+}
+
