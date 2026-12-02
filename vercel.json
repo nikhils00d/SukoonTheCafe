@@ -1,0 +1,9 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {
+      "source": "/:page((?:about|contact|gallery|locate-us|menu|services|track-order)/?)",
+      "destination": "/index.html"
+    }
+  ]
+}

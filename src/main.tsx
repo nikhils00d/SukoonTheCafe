@@ -4,6 +4,7 @@ import { BrowserRouter, Link, Navigate, NavLink, Route, Routes, useLocation, use
 import { Cup, Hero } from './Hero'
 import { menuHighlights, seed, type Content, type GalleryImage, type MenuItem, type Outlet, type Settings } from '../shared/content'
 import { CoffeeBreaks, PourStory } from './CafeDetails'
+import { GalleryPage, Photo } from './GalleryPage'
 import './styles.css'
 
 const links = { menu: '/menu/', outlets: '/locate-us/', story: '/about/', gallery: '/gallery/', contact: '/contact/' }
@@ -16,15 +17,50 @@ function Emblem() {
 }
 
 function Header() {
+  const [expanded, setExpanded] = useState(false)
+  const { pathname } = useLocation()
+  const navigation = useRef<HTMLElement>(null)
+  const toggle = useRef<HTMLButtonElement>(null)
+
+  useEffect(() => { setExpanded(false) }, [pathname])
+  useEffect(() => {
+    if (!expanded) return
+    const dismiss = (event: PointerEvent) => {
+      if (event.target instanceof Node && !navigation.current?.contains(event.target)) setExpanded(false)
+    }
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return
+      setExpanded(false)
+      toggle.current?.focus()
+    }
+    document.addEventListener('pointerdown', dismiss)
+    document.addEventListener('keydown', onKeyDown)
+    return () => {
+      document.removeEventListener('pointerdown', dismiss)
+      document.removeEventListener('keydown', onKeyDown)
+    }
+  }, [expanded])
+
   return <header className="masthead">
     <a className="skip-main" href="#main">Skip to content</a>
     <div className="masthead-inner">
       <Link className="brand" to="/" aria-label="Sukoon The Cafe home"><Emblem /><span>Sukoon<span className="brand-sub"> THE CAFE</span></span></Link>
-      <nav aria-label="Main navigation">
-        <NavLink className="secondary-nav" to={links.story}>Our Story</NavLink>
-        <NavLink className="secondary-nav" to={links.gallery}>Gallery</NavLink>
+      <nav aria-label="Main navigation" ref={navigation}>
+        <div className="desktop-nav">
+          <NavLink to={links.story}>Our Story</NavLink>
+          <NavLink to={links.gallery}>Gallery</NavLink>
+        </div>
         <NavLink to={links.menu}>Menu</NavLink>
         <NavLink className="nav-button" to={links.outlets}>Find a Café <span aria-hidden="true">↗</span></NavLink>
+        <button className="mobile-nav-toggle" type="button" ref={toggle} aria-label="More navigation" aria-expanded={expanded} aria-controls="mobile-navigation" onClick={() => setExpanded(!expanded)}>
+          <span aria-hidden="true">⋯</span>
+        </button>
+        <div className="mobile-nav-panel" id="mobile-navigation" hidden={!expanded}>
+          <NavLink to={links.story} onClick={() => setExpanded(false)}>Our Story</NavLink>
+          <NavLink to={links.gallery} onClick={() => setExpanded(false)}>Gallery</NavLink>
+          <NavLink to={links.outlets} onClick={() => setExpanded(false)}>Outlets</NavLink>
+          <NavLink to={links.contact} onClick={() => setExpanded(false)}>Contact</NavLink>
+        </div>
       </nav>
     </div>
   </header>
@@ -46,10 +82,6 @@ function Footer({ instagram }: { instagram?: string }) {
 
 function TextLink({ to, children }: { to: string; children: ReactNode }) {
   return <Link className="text-link" to={to}>{children} <span aria-hidden="true">↗</span></Link>
-}
-
-function Photo({ photo, className }: { photo: GalleryImage; className?: string }) {
-  return <img className={className} src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" decoding="async" />
 }
 
 function Gallery({ photos, instagram }: { photos: GalleryImage[]; instagram?: string }) {
@@ -152,7 +184,6 @@ function MenuList({ items, compact = false }: { items: MenuItem[]; compact?: boo
 function Story({ settings }: { settings: Settings | null }) {
   return <section className="story" id="story" tabIndex={-1}>
     <div className="story-lead wrap"><h2>A little room to unwind.</h2><p>{settings?.story}</p></div>
-    {settings?.storyImage?.published && <figure className="wrap story-figure"><Photo photo={settings.storyImage} /><figcaption>{settings.storyImage.caption}</figcaption></figure>}
   </section>
 }
 
@@ -236,8 +267,8 @@ function App() {
         <Route path="/" element={<Home content={content} />} />
         <Route path="/menu" element={<Page title="The Menu"><div className="full-menu"><a className="nav-button" href="/media/full-menu.pdf" target="_blank" rel="noreferrer">Open the full menu with prices ↗</a><details><summary>Read the menu here</summary><iframe title="Full Sukoon café menu with prices" src="/media/full-menu.pdf" loading="lazy" /></details></div><MenuList items={content.menu} /></Page>} />
         <Route path="/locate-us" element={<Page title="Find a Café"><CityPicker outlets={content.outlets} detail /></Page>} />
-        <Route path="/gallery" element={<Page title="Inside Sukoon"><Gallery photos={content.gallery} instagram={content.settings?.instagram} /></Page>} />
-        <Route path="/about" element={<PourStory story={content.settings?.story} />} />
+        <Route path="/gallery" element={<GalleryPage photos={content.gallery} instagram={content.settings?.instagram} />} />
+        <Route path="/about" element={<PourStory />} />
         <Route path="/services" element={<Navigate replace to={links.story} />} />
         <Route path="/contact" element={<Page title="Contact"><p className="reading">Choose a café for local contact details, or get in touch on Instagram.</p>
           <div className="actions"><TextLink to={links.outlets}>Choose a café</TextLink>

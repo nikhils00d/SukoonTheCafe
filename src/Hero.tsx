@@ -1,7 +1,8 @@
 import { gsap } from 'gsap'
+import { ScrollToPlugin } from 'gsap/ScrollToPlugin'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { createCupScene } from './cup-scene'
-import { useLayoutEffect, useRef, useState } from 'react'
+import { useLayoutEffect, useRef, useState, type MouseEvent } from 'react'
 
 export function Cup({ className }: { className?: string }) {
   return (
@@ -24,6 +25,7 @@ export function Hero() {
   const still = useRef<HTMLDivElement>(null)
   const handoff = useRef<HTMLDivElement>(null)
   const skip = useRef<HTMLAnchorElement>(null)
+  const introScroll = useRef<gsap.core.Tween | null>(null)
   const [active, setActive] = useState(false)
 
   useLayoutEffect(() => {
@@ -45,13 +47,14 @@ export function Hero() {
         const frame = hero.current
         const targetCanvas = canvas.current
         const cup = createCupScene(targetCanvas)
-        gsap.registerPlugin(ScrollTrigger)
+        gsap.registerPlugin(ScrollTrigger, ScrollToPlugin)
         const progress = { value: 0 }
         let visible = true
         let staticEnd = false
         const draw = () => {
-          if (!visible) return
           const p = progress.value
+          frame.toggleAttribute('data-intro-complete', p === 1)
+          if (!visible) return
           const opacity = gsap.utils.clamp(0, 1, (p - .075) / .12)
           const fill = gsap.utils.clamp(0, 1, (p - .845) / .04)
           frame.toggleAttribute('data-surfaced', fill === 1)
@@ -74,7 +77,7 @@ export function Hero() {
         const trigger = ScrollTrigger.create({
           trigger: frame,
           start: () => 'top top+=' + (document.querySelector('.masthead')?.clientHeight ?? 0),
-          end: () => '+=' + Math.round(frame.clientHeight * 2.15),
+          end: () => '+=' + Math.round(frame.clientHeight * 2.15 * .7),
           animation: timeline, scrub: true, pin: true, anticipatePin: 1, onRefresh: resize,
         })
         const observer = new IntersectionObserver(([entry]) => {
@@ -89,9 +92,12 @@ export function Hero() {
         }
         targetCanvas.addEventListener('webglcontextlost', onLost)
         cancel = () => {
+          introScroll.current?.kill()
+          introScroll.current = null
           targetCanvas.removeEventListener('webglcontextlost', onLost)
           observer.disconnect()
           trigger.kill(true)
+          frame.removeAttribute('data-intro-complete')
           frame.removeAttribute('data-surfaced')
           timeline.kill()
           gsap.set([targetCanvas, still.current, composition.current, handoff.current, skip.current], { clearProps: 'all' })
@@ -112,20 +118,47 @@ export function Hero() {
     }
   }, [])
 
+  function playIntro(event: MouseEvent<HTMLAnchorElement>) {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+    const story = document.getElementById('story')
+    if (!story) return
+    event.preventDefault()
+    if (introScroll.current) return
+
+    const finish = () => {
+      introScroll.current = null
+      story.focus({ preventScroll: true })
+      history.replaceState(history.state, '', '#story')
+    }
+
+    if (!active) {
+      story.scrollIntoView({ behavior: 'instant' })
+      finish()
+      return
+    }
+
+    const margin = parseFloat(getComputedStyle(story).scrollMarginTop) || 0
+    const distance = story.getBoundingClientRect().top - margin
+    introScroll.current = gsap.to(window, {
+      scrollTo: {
+        y: story,
+        offsetY: margin,
+        autoKill: true,
+        onAutoKill: () => { introScroll.current = null },
+      },
+      duration: gsap.utils.clamp(.5, 2.6, distance / 800),
+      ease: 'power1.inOut',
+      onComplete: finish,
+    })
+  }
+
   return (
     <section className="hero paper" ref={hero} aria-labelledby="hero-title" data-motion={active ? 'three' : 'still'}>
       <div className="hero-name" ref={composition}><h1 id="hero-title">Sukoon <span className="hero-subtitle">the cafe</span></h1></div>
       <div className="hero-cup" ref={still}><Cup /></div>
       <canvas ref={canvas} aria-hidden="true" />
       <div className="hero-handoff" ref={handoff} aria-hidden="true" />
-      <a className="skip-intro" ref={skip} href="#story" onClick={(event) => {
-        const story = document.getElementById('story')
-        if (!story) return
-        event.preventDefault()
-        story.focus({ preventScroll: true })
-        story.scrollIntoView()
-        history.replaceState(null, '', '#story')
-      }}>Skip intro <span aria-hidden="true">↓</span></a>
+      <a className="skip-intro" ref={skip} href="#story" onClick={playIntro}>Skip intro <span aria-hidden="true">↓</span></a>
     </section>
   )
 }

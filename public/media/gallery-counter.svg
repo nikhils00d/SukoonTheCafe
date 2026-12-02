@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640">
+  <path fill="#f4e8d4" d="M0 0h1200v640H0z"/>
+  <g fill="none" stroke="#392820" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <!-- A small counter and its back wall -->
+    <path d="M1156 443V214c0-61-45-103-105-103h-90c-60 0-104 43-104 102v229"/>
+    <path d="m875 265 264-1m-264 4 264-1" stroke-width="2"/>
+    <path d="M1095 245h33l-3 18h-27zm6 0v-13m10 13v-9m11 9 3-14"/>
+    <path d="M887 244h22l-2 16h-17zm26 0h22l-2 16h-17z" fill="#dac09e"/>
+    <path d="M939 18v123m-2 0c-19 1-30 17-33 31l67 1c-3-16-13-30-32-32z" fill="#dac09e"/>
+    <path d="M913 179c11 3 37 3 50 0" stroke-width="2"/>
+
+    <!-- Barista -->
+    <path d="M1007 349c-34 7-47 24-52 61l-3 32 118 1-4-34c-5-34-18-54-49-60" fill="#f4e8d4"/>
+    <path d="M988 358l10 38h36l8-36m-51 58h51v25h-51z" fill="#dac09e"/>
+    <path d="M995 323c-3-34 45-40 46-4 1 20-9 34-23 34-14 0-22-12-23-30z" fill="#f4e8d4"/>
+    <path d="M992 325c-6-12-6-23 0-31 2-6 8-9 16-8 9-7 26-3 29 5 8 3 11 14 4 27l-7-8c-15 1-21-4-27-9-1 8-6 16-15 21z" fill="#694a3a"/>
+    <path d="M1011 338q6 2 11-1" stroke-width="2"/>
+    <path d="M984 402q13 19 38 19l50-2"/>
+
+    <!-- Espresso machine -->
+    <path d="m1070 436 1-62q0-8 9-8h49q9 0 9 9v61z" fill="#dac09e"/>
+    <path d="M1072 383h65m-49 0v9h29v-9m-18 9v10m0-4h16m-24 18h21l-3 13h-15zM1066 435h79"/>
+    <path d="M1083 365v-14h17v14m4 0v-14h17v14" fill="#f4e8d4"/>
+
+    <!-- Counter front and the short return at its far end -->
+    <path d="m759 458 104-22 291 2 22 9v17H760z" fill="#f4e8d4"/>
+    <path d="M865 464h305v104H865z" fill="#dac09e"/>
+    <path d="m766 464 99 0v104l-99-18z" fill="#dac09e"/>
+    <path d="M876 477h283m-284 80h283m-245-78v73m49-73v73m49-73v73m49-73v73m49-73v73" stroke-width="2"/>
+
+    <!-- A guest at the end of the bench -->
+    <path d="M51 570V453q0-25 24-25l119-1q24 0 24 23v119m-167-47 160-1" fill="#dac09e"/>
+    <path d="M131 461q-12-48 7-68 15-14 45-11 32 5 36 32l10 53-7 57h-55z" fill="#f4e8d4"/>
+    <path d="M153 357c0-24 15-38 35-33 18 4 24 19 20 36-3 20-16 31-32 26-15-5-23-16-23-29z" fill="#f4e8d4"/>
+    <path d="M153 364c-13-9-13-30-2-41 9-10 29-16 42-8 10 2 16 12 14 23-10 2-22-2-33-11-2 12-9 23-21 26z" fill="#694a3a"/>
+    <path d="M181 370q5 2 10-1m-37 43q9 34 43 47l29-1"/>
+    <path d="M165 464q51-3 112 0m-122 6 129-1m-110 2-10 94m101-94 7 94"/>
+    <path d="M220 445h19l-3 17h-14zm18 4c11-3 12 6-1 7" fill="#dac09e"/>
+    <path d="M48 417v-87m178 62v-45" stroke-width="2"/>
+  </g>
+  <g fill="#392820">
+    <circle cx="1011" cy="325" r="1.8"/>
+    <circle cx="1025" cy="325" r="1.8"/>
+    <circle cx="181" cy="357" r="1.8"/>
+    <circle cx="195" cy="357" r="1.8"/>
+  </g>
+</svg>
