@@ -1,4 +1,4 @@
-.gallery-room {
+.inner-page.gallery-room {
   position: relative;
   isolation: isolate;
   overflow: clip;
@@ -17,7 +17,7 @@
 }
 
 @media (max-width: 720px) {
-  .gallery-room {
+  .inner-page.gallery-room {
     background-position: 59% calc(100% - 6rem);
     background-size: auto 78%;
   }
