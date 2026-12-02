@@ -77,7 +77,7 @@ export function Hero() {
         const trigger = ScrollTrigger.create({
           trigger: frame,
           start: () => 'top top+=' + (document.querySelector('.masthead')?.clientHeight ?? 0),
-          end: () => '+=' + Math.round(frame.clientHeight * 2.15 * .7),
+          end: () => '+=' + Math.round(frame.clientHeight * .895475),
           animation: timeline, scrub: true, pin: true, anticipatePin: 1, onRefresh: resize,
         })
         const observer = new IntersectionObserver(([entry]) => {

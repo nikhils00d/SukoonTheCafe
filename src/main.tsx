@@ -84,36 +84,13 @@ function TextLink({ to, children }: { to: string; children: ReactNode }) {
   return <Link className="text-link" to={to}>{children} <span aria-hidden="true">↗</span></Link>
 }
 
-function Gallery({ photos, instagram }: { photos: GalleryImage[]; instagram?: string }) {
-  const dialog = useRef<HTMLDialogElement>(null)
-  const opener = useRef<HTMLButtonElement>(null)
-  const [selected, setSelected] = useState<GalleryImage | null>(null)
+function GalleryPreview({ photo, instagram }: { photo?: GalleryImage; instagram?: string }) {
+  if (!photo) return instagram ? <p>See more of Sukoon on <a href={instagram}>Instagram ↗</a>.</p> : <p>Photos will be added here.</p>
 
-  if (!photos.length) return instagram ? <p>See more of Sukoon on <a href={instagram}>Instagram ↗</a>.</p> : <p>Photos will be added here.</p>
-  return <>
-    <div className="photo-spread">
-      {photos.map(photo => <figure key={photo.key} className="print">
-        <button type="button" aria-label={'View photograph: ' + photo.caption} onClick={(event) => {
-          opener.current = event.currentTarget
-          setSelected(photo)
-          dialog.current?.showModal()
-        }}><Photo photo={photo} /></button>
-        <figcaption>{photo.caption}</figcaption>
-      </figure>)}
-    </div>
-    <dialog ref={dialog} className="lightbox" aria-label="Gallery photograph" onClose={() => {
-      setSelected(null)
-      opener.current?.focus()
-    }} onClick={event => { if (event.target === event.currentTarget) event.currentTarget.close() }}>
-      <div className="lightbox-inner">
-        <button type="button" autoFocus onClick={() => dialog.current?.close()}>Close <span aria-hidden="true">×</span></button>
-        {selected && <figure>
-          <img src={selected.src} alt={selected.alt} width={selected.width} height={selected.height} />
-          <figcaption>{selected.caption}</figcaption>
-        </figure>}
-      </div>
-    </dialog>
-  </>
+  return <figure className="print gallery-preview">
+    <Link to={links.gallery} aria-label={'See the gallery: ' + photo.caption}><Photo photo={photo} /></Link>
+    <figcaption>{photo.caption}</figcaption>
+  </figure>
 }
 
 function CityPicker({ outlets, detail = false }: { outlets: Outlet[]; detail?: boolean }) {
@@ -199,7 +176,7 @@ function Home({ content }: { content: PageContent }) {
       </div>
     </section>
     <section className="section gallery-section">
-      <div className="wrap"><h2>Inside Sukoon</h2><Gallery photos={content.gallery.slice(0, 4)} instagram={content.settings?.instagram} />
+      <div className="wrap"><h2>Inside Sukoon</h2><GalleryPreview photo={content.gallery[0]} instagram={content.settings?.instagram} />
         {content.gallery.length > 0 && <TextLink to={links.gallery}>See the gallery</TextLink>}
       </div>
     </section>
